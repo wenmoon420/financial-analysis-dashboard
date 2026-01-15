@@ -24,7 +24,9 @@ def init_database():
     cursor.execute("""
         CREATE TABLE properties (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            property_name TEXT NOT NULL,
             address TEXT NOT NULL,
+            property_type TEXT DEFAULT 'Rental',
             purchase_date DATE NOT NULL,
             purchase_price REAL NOT NULL,
             current_value REAL NOT NULL,
@@ -60,6 +62,7 @@ def init_database():
             installation_date DATE NOT NULL,
             system_cost REAL NOT NULL,
             capacity_kw REAL NOT NULL,
+            battery_model TEXT,
             status TEXT DEFAULT 'Active',
             notes TEXT,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -88,6 +91,7 @@ def init_database():
             commitment_date DATE NOT NULL,
             total_commitment REAL NOT NULL,
             called_capital REAL DEFAULT 0,
+            category TEXT DEFAULT 'Private Equity',
             status TEXT DEFAULT 'Active',
             notes TEXT,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

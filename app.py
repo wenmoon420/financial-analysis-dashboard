@@ -131,58 +131,12 @@ def show_home():
         st.info("No recent activity. Your activity will appear here as you add data.")
 
 
-def show_properties():
-    """Display the Rental Property Manager."""
-    st.markdown('<div class="main-header">🏠 Rental Property Manager</div>', unsafe_allow_html=True)
-    st.info("Property management features coming soon!")
-
-
-def show_solar():
-    """Display the Green ROI Calculator."""
-    st.markdown('<div class="main-header">☀️ Green ROI Calculator</div>', unsafe_allow_html=True)
-    st.info("Solar ROI tracking features coming soon!")
-
-
-def show_pe_funds():
-    """Display the Private Equity & Fund Tracker."""
-    st.markdown('<div class="main-header">📊 Private Equity & Fund Tracker</div>', unsafe_allow_html=True)
-    st.info("Private equity tracking features coming soon!")
-
-
-def show_loans():
-    """Display the Liability & Refinance Manager."""
-    st.markdown('<div class="main-header">💳 Liability & Refinance Manager</div>', unsafe_allow_html=True)
-    st.info("Loan management and refinance calculator coming soon!")
-
-
 def main():
     """Main application entry point."""
     check_database()
 
-    # Sidebar navigation
-    st.sidebar.title("Navigation")
-    page = st.sidebar.radio(
-        "Select Module",
-        [
-            "🏠 Home",
-            "🏘️ Rental Properties",
-            "☀️ Green ROI",
-            "📊 Private Equity",
-            "💳 Loans & Refinance"
-        ]
-    )
-
-    # Display selected page
-    if page == "🏠 Home":
-        show_home()
-    elif page == "🏘️ Rental Properties":
-        show_properties()
-    elif page == "☀️ Green ROI":
-        show_solar()
-    elif page == "📊 Private Equity":
-        show_pe_funds()
-    elif page == "💳 Loans & Refinance":
-        show_loans()
+    # Display home dashboard
+    show_home()
 
     # Footer
     st.sidebar.markdown("---")
@@ -191,6 +145,12 @@ def main():
         "Wealth & Asset Portfolio Manager - A secure, local financial dashboard for tracking "
         "complex assets including real estate, private equity, and energy investments."
     )
+    st.sidebar.markdown("---")
+    st.sidebar.markdown("### Quick Links")
+    st.sidebar.markdown("🏘️ **Rental Properties** - View in sidebar")
+    st.sidebar.markdown("☀️ **Green ROI** - View in sidebar")
+    st.sidebar.markdown("📊 **Private Equity** - View in sidebar")
+    st.sidebar.markdown("💳 **Liabilities** - View in sidebar")
 
 
 if __name__ == "__main__":
